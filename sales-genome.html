@@ -13,11 +13,11 @@
   <title>Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph | Behavior in the Wild</title>
   <link rel="canonical" href="https://behavior-in-the-wild.github.io/sales-genome">
   <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/954/954591.png">
-  <meta property="og:image" content="https://behavior-in-the-wild.github.io/images/Human-Behavior.png">
+  <meta property="og:image" content="https://behavior-in-the-wild.github.io/images/sales-genome/graph-schema.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph">
   <meta name="twitter:description" content="Sales Genome is a provenance-preserving knowledge graph of B2B communication built with LLMs from 543k seller web pages, improving LLM pitch-point generation and account prioritization.">
-  <meta name="twitter:image" content="https://behavior-in-the-wild.github.io/images/Human-Behavior.png">
+  <meta name="twitter:image" content="https://behavior-in-the-wild.github.io/images/sales-genome/graph-schema.png">
 
   <script type="application/ld+json">
 {
@@ -62,7 +62,7 @@
     }
   ],
   "datePublished": "2026",
-  "image": "https://behavior-in-the-wild.github.io/images/Human-Behavior.png",
+  "image": "https://behavior-in-the-wild.github.io/images/sales-genome/graph-schema.png",
   "url": "https://behavior-in-the-wild.github.io/sales-genome",
   "description": "Sales Genome is a provenance-preserving knowledge graph of B2B communication built with LLMs from 543k seller web pages, improving LLM pitch-point generation and account prioritization.",
   "keywords": [
@@ -257,6 +257,11 @@
       <a href="https://github.com/sales-genome/sales-genome" target="_blank" rel="noopener noreferrer">Code</a>
     </div>
 
+    <figure>
+      <img src="images/sales-genome/graph-schema.png" alt="Schematic neighborhood of Sales Genome around Cloudflare and Shopify, showing seller, product, capability, pain, customer and audience nodes with source attribution">
+      <figcaption>Figure 1: A schematic neighborhood of Sales Genome, grounded in Cloudflare&rsquo;s customer stories. Shape and color distinguish node types; arrows denote typed relations, and every claim stays linked to its supporting source record.</figcaption>
+    </figure>
+
     <h2>Abstract</h2>
 
     <p>
@@ -304,6 +309,11 @@
       <li><b>Induction &amp; canonicalization.</b> Capability phrases are merged and pain nodes normalized, and hierarchies of capabilities, pains, and persuasion strategies are induced. Relations are reconnected to canonical endpoints while seller, product, and customer identities remain unchanged.</li>
     </ul>
 
+    <figure>
+      <img src="images/sales-genome/construction-pipeline.png" alt="Sales Genome construction: extracting triples from web pages, composing a raw graph, and canonicalizing it">
+      <figcaption>Figure 2: Constructing Sales Genome. (a) A Cloudflare Workers product page and a Shopify success story yield attributed triples. (b) Shared entities join the records into a raw graph. (c) The mapping &pi; merges capability phrases and normalizes pain nodes; relations reconnect to canonical endpoints while seller, product, and customer identities remain unchanged.</figcaption>
+    </figure>
+
     <table>
       <thead>
         <tr><th>Component</th><th>Raw</th><th>Canonical</th></tr>
@@ -320,6 +330,11 @@
     <p>Capabilities and pains are each organized into 26 domains (293 capability and 292 pain subthemes). Persuasion is captured by <b>2,128 strategies</b> grouped into 194 subthemes and 18 families, which cover 99.2% of held-out persuasion spans.</p>
 
     <h2>Results</h2>
+
+    <figure>
+      <img src="images/sales-genome/downstream-tasks.png" alt="Downstream applications of Sales Genome: pitch-point generation, account prioritization, and seller-customer ranking">
+      <figcaption>Figure 3: Downstream applications and structural evaluation of Sales Genome. (a) Graph-grounded pitch-point generation. (b) Evidence-based account prioritization. (c) Graph-based seller&ndash;customer relationship prediction.</figcaption>
+    </figure>
 
     <p><b>Pitch-point generation.</b> Coverage of ground-truth pitch points on the 120 <a href="./SDR-Bench.html">SDR-Bench</a> test triples. Adding Sales Genome to adaptive web research (AET) gives the best results with both generators, outperforming <a href="./memento.html">MEMENTO</a>.</p>
 
@@ -350,6 +365,10 @@
       <li>Sellers differ in emphasis: risk-reversal claims make up 17.0% of Cloudflare&rsquo;s and 21.1% of Trend Micro&rsquo;s strategies, versus 9.3% overall.</li>
       <li>Provenance exposes how different sellers frame the same customer, e.g., Datadog and Cloudflare describe Porsche Informatik through ease-of-use framing versus a 40% load-time reduction.</li>
     </ul>
+    <figure>
+      <img src="images/sales-genome/persuasion-profiles.png" alt="Share of three induced persuasion families across financial services, software and telecommunications, with a Datadog / Porsche Informatik fingerprint">
+      <figcaption>Figure 4: Shares of three of the 18 induced persuasion families in the largest matched industry profiles, with an example raw persuasion fingerprint.</figcaption>
+    </figure>
     <p>These labels describe seller claims as published on the web, not customer preferences or the causal effect of persuasion.</p>
 
     <h2 id="BibTeX">BibTeX</h2>
