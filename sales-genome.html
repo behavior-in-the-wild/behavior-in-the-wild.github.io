@@ -215,6 +215,45 @@
       .page { padding: 28px 16px 64px; }
       h1 { font-size: 1.35rem; }
     }
+    h3 { font-size: 1rem; margin: 30px 0 6px; color: #111; }
+    .sg-panel { border: 1px solid #ddd; border-radius: 4px; padding: 14px 16px; margin: 12px 0 8px; font-size: 0.9rem; line-height: 1.5; }
+    .sg-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .sg-controls select, .sg-controls input, .sg-controls button { font: inherit; font-size: 0.85rem; padding: 4px 8px; border: 1px solid #bbb; border-radius: 3px; background: #fff; }
+    .sg-controls input { flex: 1; min-width: 200px; }
+    .sg-controls button { color: #0645ad; cursor: pointer; }
+    .sg-controls button:hover { border-color: #0645ad; }
+    .sg-legend { font-size: 0.78rem; color: #666; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sg-legend-bar { display: inline-block; width: 18px; height: 8px; background: #999; border-radius: 2px; }
+    .sg-legend-tick { display: inline-block; width: 2px; height: 12px; background: #555; margin-left: 8px; }
+    .sg-row { display: grid; grid-template-columns: 250px 1fr 92px; gap: 8px; align-items: center; margin: 3px 0; font-size: 0.8rem; }
+    .sg-lab { text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sg-track { position: relative; height: 13px; background: #f1f1f1; border-radius: 2px; }
+    .sg-fill { height: 100%; border-radius: 2px; opacity: 0.85; }
+    .sg-tick { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #555; }
+    .sg-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sg-lift, .sg-lift-lo, .sg-lift-hi { font-size: 0.75rem; color: #888; }
+    .sg-lift-hi { color: #b03a2e; font-weight: bold; }
+    .sg-sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: baseline; }
+    .sg-sub { color: #555; font-size: 0.82rem; margin: 14px 0 6px; }
+    .sg-meta { color: #777; font-size: 0.76rem; font-weight: normal; white-space: nowrap; }
+    .sg-strats { padding-left: 1.4em; margin: 4px 0; }
+    .sg-strats li { margin-bottom: 10px; }
+    .sg-panel blockquote { margin: 5px 0 0; padding: 5px 10px; border-left: 3px solid #cfdcf3; background: #f6f8fc; font-size: 0.82rem; color: #333; }
+    .sg-panel cite { display: block; font-style: normal; font-size: 0.74rem; color: #777; margin-top: 3px; }
+    .sg-node { margin: 4px 0; }
+    .sg-node > summary { cursor: pointer; padding: 3px 4px; border-radius: 3px; }
+    .sg-node > summary:hover { background: #f5f5f5; }
+    .sg-fam { border-left: 4px solid #ccc; padding-left: 8px; margin: 6px 0; }
+    .sg-fam > summary { font-weight: bold; }
+    .sg-body { padding-left: 16px; }
+    .sg-desc { color: #555; font-size: 0.82rem; margin: 2px 0 6px; }
+    .sg-leaf { padding-left: 1.2em; margin: 4px 0 8px; }
+    .sg-leaf li { margin-bottom: 8px; font-size: 0.85rem; }
+    .sg-more { list-style: none; color: #888; font-size: 0.78rem; }
+    @media (max-width: 600px) {
+      .sg-row { grid-template-columns: 1fr 78px; }
+      .sg-lab { grid-column: 1 / -1; text-align: left; }
+    }
   </style>
   <meta name="citation_title" content="Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph">
   <meta name="citation_author" content="Ashutosh Srivastava">
@@ -365,11 +404,17 @@
       <li>Sellers differ in emphasis: risk-reversal claims make up 17.0% of Cloudflare&rsquo;s and 21.1% of Trend Micro&rsquo;s strategies, versus 9.3% overall.</li>
       <li>Provenance exposes how different sellers frame the same customer, e.g., Datadog and Cloudflare describe Porsche Informatik through ease-of-use framing versus a 40% load-time reduction.</li>
     </ul>
-    <figure>
-      <img src="images/sales-genome/persuasion-profiles.png" alt="Share of three induced persuasion families across financial services, software and telecommunications, with a Datadog / Porsche Informatik fingerprint">
-      <figcaption>Figure 4: Shares of three of the 18 induced persuasion families in the largest matched industry profiles, with an example raw persuasion fingerprint.</figcaption>
-    </figure>
     <p>These labels describe seller claims as published on the web, not customer preferences or the causal effect of persuasion.</p>
+
+    <h3>Seller Persuasion Profiles</h3>
+    <p>Pick a seller to see how often its web pages use each of the 18 induced persuasion families, compared with the corpus baseline (gray tick), along with its most frequent strategies and a sourced example of each.</p>
+    <div id="sg-profile" class="sg-panel"><noscript>Enable JavaScript to explore seller persuasion profiles.</noscript></div>
+
+    <h3>Persuasion Strategy Taxonomy</h3>
+    <p>Browse the induced hierarchy from family to subtheme to strategy. Each strategy shows how many spans and sellers use it, with an example quote.</p>
+    <div id="sg-taxonomy" class="sg-panel"><noscript>Enable JavaScript to browse the persuasion taxonomy.</noscript></div>
+    <script src="static/js/sales-genome-persuasion-data.js"></script>
+    <script src="static/js/sales-genome-persuasion.js"></script>
 
     <h2 id="BibTeX">BibTeX</h2>
 
