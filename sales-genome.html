@@ -251,6 +251,28 @@
     .sg-leaf { padding-left: 1.2em; margin: 4px 0 8px; }
     .sg-leaf li { margin-bottom: 8px; font-size: 0.85rem; }
     .sg-more { list-style: none; color: #888; font-size: 0.78rem; }
+    .sg-graph-wrap { overflow-x: auto; margin: 4px 0 8px; }
+    #sg-graph-svg { display: block; width: 100%; min-width: 720px; height: auto; font-family: Georgia, "Times New Roman", serif; }
+    #sg-graph-svg text { font-size: 12px; pointer-events: none; }
+    #sg-graph-svg .sg-g-head { font-size: 13px; font-weight: bold; fill: #333; }
+    #sg-graph-svg .sg-g-rel { font-size: 11px; font-style: italic; fill: #888; }
+    #sg-graph-svg .sg-g-seller { font-weight: bold; font-size: 13px; }
+    .sg-g-node { cursor: pointer; transition: opacity 0.15s; }
+    .sg-g-node:hover rect, .sg-g-node:focus rect { stroke-width: 2.4; }
+    .sg-g-node:focus, .sg-g-edge:focus { outline: none; }
+    .sg-g-edge { cursor: pointer; transition: opacity 0.15s; }
+    .sg-g-line { fill: none; stroke: #9aa5b1; stroke-width: 1.4; }
+    .sg-g-exp .sg-g-line { stroke: #d4a06a; stroke-dasharray: 4 3; }
+    .sg-g-hit { fill: none; stroke: transparent; stroke-width: 10; }
+    .sg-g-edge:hover .sg-g-line, .sg-g-edge:focus .sg-g-line, .sg-g-edge.sg-hi .sg-g-line { stroke: #0645ad; stroke-width: 2.2; }
+    .sg-g-exp.sg-hi .sg-g-line, .sg-g-exp:hover .sg-g-line { stroke: #b5651d; }
+    .sg-dim { opacity: 0.18; }
+    #sg-graph-legend > span { white-space: nowrap; margin-right: 8px; }
+    .sg-detail { border-top: 1px solid #eee; padding-top: 10px; min-height: 48px; }
+    .sg-edges { list-style: none; padding: 0; margin: 0; }
+    .sg-edges li { margin-bottom: 10px; font-size: 0.85rem; }
+    .sg-detail > b, .sg-edges b { font-weight: 600; }
+    .sg-rel { font-style: italic; color: #0645ad; }
     @media (max-width: 600px) {
       .sg-row { grid-template-columns: 1fr 78px; }
       .sg-lab { grid-column: 1 / -1; text-align: left; }
@@ -368,6 +390,19 @@
     </table>
 
     <p>Capabilities and pains are each organized into 26 domains (293 capability and 292 pain subthemes). Persuasion is captured by <b>2,128 strategies</b> grouped into 194 subthemes and 18 families, which cover 99.2% of held-out persuasion spans.</p>
+
+    <h2 id="pains">Exploring Pains and Evidence Chains</h2>
+    <p>The explorers below are built from an earlier, smaller build of Sales Genome (18 pain domains, 150 subthemes, and 4,717 canonical pains), so their counts are illustrative and differ from the full graph reported above (26 domains, 292 subthemes, 30,755 pains).</p>
+
+    <h3>Pain Taxonomy by Seller</h3>
+    <p>See how pain mentions are distributed across domains, either for the whole corpus or for a single seller compared with the corpus (gray tick). Then browse the domain &rarr; subtheme &rarr; pain hierarchy behind those shares.</p>
+    <div id="sg-pain-tax" class="sg-panel"><noscript>Enable JavaScript to browse the pain taxonomy.</noscript></div>
+
+    <h3>An Illustrative Subgraph</h3>
+    <p>Pick a seller to follow evidence chains through the graph: the seller <i>offers</i> a product, which <i>provides</i> a capability, which <i>addresses</i> a pain that named customers report <i>experiencing</i> in published case studies. Each graph shows five of the seller&rsquo;s pains, colored by domain.</p>
+    <div id="sg-graph" class="sg-panel"><noscript>Enable JavaScript to view the illustrative subgraph.</noscript></div>
+    <script src="static/js/sales-genome-pain-data.js"></script>
+    <script src="static/js/sales-genome-pain.js"></script>
 
     <h2>Results</h2>
 
