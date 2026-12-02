@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Sales Genome: an LLM-built, provenance-preserving knowledge graph of B2B sales and marketing communication on the web, linking 3k+ sellers, 23k+ customers, needs, capabilities and persuasion strategies. From Behavior in the Wild.">
+  <meta name="keywords" content="knowledge graph, B2B sales, persuasion strategies, LLM, large language models, information extraction, pitch generation, account prioritization, Lasswell model of communication, Sales Genome, Behavior in the Wild">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:url" content="https://behavior-in-the-wild.github.io/sales-genome">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph">
+  <meta property="og:description" content="Sales Genome is a provenance-preserving knowledge graph of B2B communication built with LLMs from 543k seller web pages, improving LLM pitch-point generation and account prioritization.">
+  <title>Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph | Behavior in the Wild</title>
+  <link rel="canonical" href="https://behavior-in-the-wild.github.io/sales-genome">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/954/954591.png">
+  <meta property="og:image" content="https://behavior-in-the-wild.github.io/images/sales-genome/graph-schema.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph">
+  <meta name="twitter:description" content="Sales Genome is a provenance-preserving knowledge graph of B2B communication built with LLMs from 543k seller web pages, improving LLM pitch-point generation and account prioritization.">
+  <meta name="twitter:image" content="https://behavior-in-the-wild.github.io/images/sales-genome/graph-schema.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph",
+  "name": "Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Ashutosh Srivastava",
+      "url": "https://h4shk4t.github.io"
+    },
+    {
+      "@type": "Person",
+      "name": "Yaman Kumar Singla",
+      "url": "https://sites.google.com/view/yaman-kumar/"
+    },
+    {
+      "@type": "Person",
+      "name": "Aman Singla",
+      "url": "https://scholar.google.com/citations?hl=en&user=gu7RMJcAAAAJ"
+    },
+    {
+      "@type": "Person",
+      "name": "Varun Khurana",
+      "url": "https://varunkhurana07.github.io/"
+    },
+    {
+      "@type": "Person",
+      "name": "Vinay Aggarwal",
+      "url": "https://scholar.google.co.in/citations?user=o4rExGkAAAAJ&hl=en"
+    },
+    {
+      "@type": "Person",
+      "name": "Siddharth Yedlapati",
+      "url": "https://www.linkedin.com/in/siddharthyedlapati/"
+    },
+    {
+      "@type": "Person",
+      "name": "Jitendra Ajmera",
+      "url": "https://scholar.google.com/citations?hl=en&user=u7NNClAAAAAJ&view_op=list_works&sortby=pubdate"
+    }
+  ],
+  "datePublished": "2026",
+  "image": "https://behavior-in-the-wild.github.io/images/sales-genome/graph-schema.png",
+  "url": "https://behavior-in-the-wild.github.io/sales-genome",
+  "description": "Sales Genome is a provenance-preserving knowledge graph of B2B communication built with LLMs from 543k seller web pages, improving LLM pitch-point generation and account prioritization.",
+  "keywords": [
+    "knowledge graph",
+    "B2B sales",
+    "persuasion strategies",
+    "large language models",
+    "pitch-point generation",
+    "account prioritization",
+    "Sales Genome"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Behavior In The Wild Research Group",
+    "url": "https://behavior-in-the-wild.github.io"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}
+</script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #1a1a1a;
+      background: #fff;
+    }
+    .site-nav {
+      border-bottom: 1px solid #ddd;
+      padding: 11px 24px;
+      font-size: 0.875rem;
+    }
+    .site-nav a { color: #0645ad; text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: bold;
+      line-height: 1.35;
+      color: #111;
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #111;
+      margin: 44px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #ccc;
+    }
+    p { margin: 14px 0; }
+    a { color: #0645ad; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .authors {
+      font-size: 1rem;
+      margin: 4px 0 3px;
+      line-height: 1.65;
+    }
+    .equal-contrib {
+      font-size: 0.8rem;
+      color: #777;
+      font-style: italic;
+      margin: 2px 0 8px;
+    }
+    .affiliation {
+      font-size: 0.9rem;
+      color: #444;
+      margin: 4px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .affiliation img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+    .paper-links {
+      margin: 14px 0 6px;
+    }
+    .paper-links a {
+      display: inline-block;
+      padding: 4px 14px;
+      border: 1px solid #0645ad;
+      border-radius: 3px;
+      font-size: 0.875rem;
+      color: #0645ad;
+      margin-right: 8px;
+      font-family: Georgia, serif;
+    }
+    .paper-links a:hover {
+      background: #0645ad;
+      color: #fff;
+      text-decoration: none;
+    }
+    ul {
+      padding-left: 1.4em;
+      margin: 12px 0;
+    }
+    ul li {
+      margin-bottom: 8px;
+      line-height: 1.65;
+    }
+    pre {
+      background: #f6f6f6;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      padding: 16px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+    }
+    figure {
+      margin: 32px 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 90%;
+      border: 1px solid #ddd;
+    }
+    figcaption {
+      margin-top: 8px;
+      font-size: 0.875rem;
+      color: #666;
+      font-style: italic;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 16px 0; }
+    th, td { border: 1px solid #ddd; padding: 7px 10px; text-align: left; }
+    th { background: #f5f5f5; font-weight: bold; }
+    tr:nth-child(even) { background: #fafafa; }
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 48px 0 0;
+    }
+    footer {
+      font-size: 0.85rem;
+      color: #555;
+      margin-top: 16px;
+    }
+    @media (max-width: 600px) {
+      .page { padding: 28px 16px 64px; }
+      h1 { font-size: 1.35rem; }
+    }
+    h3 { font-size: 1rem; margin: 30px 0 6px; color: #111; }
+    .sg-panel { border: 1px solid #ddd; border-radius: 4px; padding: 14px 16px; margin: 12px 0 8px; font-size: 0.9rem; line-height: 1.5; }
+    .sg-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .sg-controls select, .sg-controls input, .sg-controls button { font: inherit; font-size: 0.85rem; padding: 4px 8px; border: 1px solid #bbb; border-radius: 3px; background: #fff; }
+    .sg-controls input { flex: 1; min-width: 200px; }
+    .sg-controls button { color: #0645ad; cursor: pointer; }
+    .sg-controls button:hover { border-color: #0645ad; }
+    .sg-legend { font-size: 0.78rem; color: #666; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sg-legend-bar { display: inline-block; width: 18px; height: 8px; background: #999; border-radius: 2px; }
+    .sg-legend-tick { display: inline-block; width: 2px; height: 12px; background: #555; margin-left: 8px; }
+    .sg-row { display: grid; grid-template-columns: 250px 1fr 92px; gap: 8px; align-items: center; margin: 3px 0; font-size: 0.8rem; }
+    .sg-lab { text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sg-track { position: relative; height: 13px; background: #f1f1f1; border-radius: 2px; }
+    .sg-fill { height: 100%; border-radius: 2px; opacity: 0.85; }
+    .sg-tick { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #555; }
+    .sg-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sg-lift, .sg-lift-lo, .sg-lift-hi { font-size: 0.75rem; color: #888; }
+    .sg-lift-hi { color: #b03a2e; font-weight: bold; }
+    .sg-sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: baseline; }
+    .sg-sub { color: #555; font-size: 0.82rem; margin: 14px 0 6px; }
+    .sg-meta { color: #777; font-size: 0.76rem; font-weight: normal; white-space: nowrap; }
+    .sg-strats { padding-left: 1.4em; margin: 4px 0; }
+    .sg-strats li { margin-bottom: 10px; }
+    .sg-panel blockquote { margin: 5px 0 0; padding: 5px 10px; border-left: 3px solid #cfdcf3; background: #f6f8fc; font-size: 0.82rem; color: #333; }
+    .sg-panel cite { display: block; font-style: normal; font-size: 0.74rem; color: #777; margin-top: 3px; }
+    .sg-node { margin: 4px 0; }
+    .sg-node > summary { cursor: pointer; padding: 3px 4px; border-radius: 3px; }
+    .sg-node > summary:hover { background: #f5f5f5; }
+    .sg-fam { border-left: 4px solid #ccc; padding-left: 8px; margin: 6px 0; }
+    .sg-fam > summary { font-weight: bold; }
+    .sg-body { padding-left: 16px; }
+    .sg-desc { color: #555; font-size: 0.82rem; margin: 2px 0 6px; }
+    .sg-leaf { padding-left: 1.2em; margin: 4px 0 8px; }
+    .sg-leaf li { margin-bottom: 8px; font-size: 0.85rem; }
+    .sg-more { list-style: none; color: #888; font-size: 0.78rem; }
+    .sg-graph-wrap { overflow-x: auto; margin: 4px 0 8px; }
+    #sg-graph-svg { display: block; width: 100%; min-width: 720px; height: auto; font-family: Georgia, "Times New Roman", serif; }
+    #sg-graph-svg text { font-size: 12px; pointer-events: none; }
+    #sg-graph-svg .sg-g-head { font-size: 13px; font-weight: bold; fill: #333; }
+    #sg-graph-svg .sg-g-rel { font-size: 11px; font-style: italic; fill: #888; }
+    #sg-graph-svg .sg-g-seller { font-weight: bold; font-size: 13px; }
+    .sg-g-node { cursor: pointer; transition: opacity 0.15s; }
+    .sg-g-node:hover rect, .sg-g-node:focus rect { stroke-width: 2.4; }
+    .sg-g-node:focus, .sg-g-edge:focus { outline: none; }
+    .sg-g-edge { cursor: pointer; transition: opacity 0.15s; }
+    .sg-g-line { fill: none; stroke: #9aa5b1; stroke-width: 1.4; }
+    .sg-g-exp .sg-g-line { stroke: #d4a06a; stroke-dasharray: 4 3; }
+    .sg-g-hit { fill: none; stroke: transparent; stroke-width: 10; }
+    .sg-g-edge:hover .sg-g-line, .sg-g-edge:focus .sg-g-line, .sg-g-edge.sg-hi .sg-g-line { stroke: #0645ad; stroke-width: 2.2; }
+    .sg-g-exp.sg-hi .sg-g-line, .sg-g-exp:hover .sg-g-line { stroke: #b5651d; }
+    .sg-dim { opacity: 0.18; }
+    #sg-graph-legend > span { white-space: nowrap; margin-right: 8px; }
+    .sg-detail { border-top: 1px solid #eee; padding-top: 10px; min-height: 48px; }
+    .sg-edges { list-style: none; padding: 0; margin: 0; }
+    .sg-edges li { margin-bottom: 10px; font-size: 0.85rem; }
+    .sg-detail > b, .sg-edges b { font-weight: 600; }
+    .sg-rel { font-style: italic; color: #0645ad; }
+    @media (max-width: 600px) {
+      .sg-row { grid-template-columns: 1fr 78px; }
+      .sg-lab { grid-column: 1 / -1; text-align: left; }
+    }
+  </style>
+  <meta name="citation_title" content="Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph">
+  <meta name="citation_author" content="Ashutosh Srivastava">
+  <meta name="citation_author" content="Yaman Kumar Singla">
+  <meta name="citation_author" content="Aman Singla">
+  <meta name="citation_author" content="Varun Khurana">
+  <meta name="citation_author" content="Vinay Aggarwal">
+  <meta name="citation_author" content="Siddharth Yedlapati">
+  <meta name="citation_author" content="Jitendra Ajmera">
+  <meta name="citation_publication_date" content="2026">
+</head>
+
+<body>
+
+  <nav class="site-nav">
+    <a href="./index.html">← Behavior in the Wild</a>
+  </nav>
+
+  <div class="page">
+
+    <h1>Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph</h1>
+
+    <div class="authors">
+      <a href="https://h4shk4t.github.io">Ashutosh Srivastava</a>,
+      <a href="https://sites.google.com/view/yaman-kumar/">Yaman Kumar Singla</a>,
+      <a href="https://scholar.google.com/citations?hl=en&user=gu7RMJcAAAAJ">Aman Singla</a>,
+      <a href="https://varunkhurana07.github.io/">Varun Khurana</a>,
+      <a href="https://scholar.google.co.in/citations?user=o4rExGkAAAAJ&hl=en">Vinay Aggarwal</a>,
+      <a href="https://www.linkedin.com/in/siddharthyedlapati/">Siddharth Yedlapati</a>,
+      <a href="https://scholar.google.com/citations?hl=en&user=u7NNClAAAAAJ&view_op=list_works&sortby=pubdate">Jitendra Ajmera</a>
+    </div>
+    <div class="affiliation">
+      <img src="images/adobe-logo.png" alt="Adobe">
+      <a href="https://adobe.mdsr.live/" target="_blank">Media and Data Science Research (MDSR), Adobe</a>
+    </div>
+
+    <p>Get in touch with us at <a href="mailto:behavior-in-the-wild@googlegroups.com">behavior-in-the-wild@googlegroups.com</a></p>
+
+    <div class="paper-links">
+      <a href="https://github.com/sales-genome/sales-genome" target="_blank" rel="noopener noreferrer">Code</a>
+    </div>
+
+    <figure>
+      <img src="images/sales-genome/graph-schema.png" alt="Schematic neighborhood of Sales Genome around Cloudflare and Shopify, showing seller, product, capability, pain, customer and audience nodes with source attribution">
+      <figcaption>Figure 1: A schematic neighborhood of Sales Genome, grounded in Cloudflare&rsquo;s customer stories. Shape and color distinguish node types; arrows denote typed relations, and every claim stays linked to its supporting source record.</figcaption>
+    </figure>
+
+    <h2>Abstract</h2>
+
+    <p>
+      Business-to-business (B2B) sales and marketing requires understanding prospective customers&rsquo; needs and communicating how a seller&rsquo;s products can address them. Much of the knowledge needed to do so appears in seller-published web pages, but is scattered across the web and difficult to use systematically. We model B2B marketing using Lasswell&rsquo;s model of communication, which characterizes communication in terms of its sender, message, recipient, channel, and effect. We introduce <b>Sales Genome</b>, a knowledge graph that applies this model to B2B marketing by connecting sellers, their products/offerings, customer needs, and reported outcomes while retaining the provenance of each statement. We construct Sales Genome by extracting and composing structured information across web pages published by multiple sellers and inducing hierarchies of customer needs, product capabilities, and persuasion strategies. The resulting graph consists of over 3k sellers and 23k customers, enabling reasoning across multiple components of B2B communication. We demonstrate its utility through two illustrative B2B sales tasks: pitch-point generation and account prioritization. For generating pitch points that connect customer problems to relevant product capabilities and supporting evidence, using Sales Genome improves coverage on <a href="./SDR-Bench.html">SDR-Bench</a> by 12.3&ndash;15.6% over adaptive web research alone. For account prioritization, retrospective evaluation on a proprietary CRM dataset shows that Sales Genome-guided rankings identify 5.5 times as many qualified accounts among the top ten candidates as random selection. These applications demonstrate how Sales Genome provides a reusable representation for reasoning across B2B communication and supporting a broader range of sales, marketing, and research tasks.
+    </p>
+
+    <h2>B2B Marketing Through Lasswell&rsquo;s Model</h2>
+
+    <p>Sales Genome organizes seller-published web content along the five questions of Lasswell&rsquo;s model of communication:</p>
+    <ul>
+      <li><b>Who</b> &mdash; sellers and their products/offerings</li>
+      <li><b>Says what</b> &mdash; product capabilities and the customer pains they address</li>
+      <li><b>To whom</b> &mdash; customers and target audiences</li>
+      <li><b>In which channel</b> &mdash; the web (product pages, case studies, blogs, and more)</li>
+      <li><b>With what effect</b> &mdash; reported customer outcomes</li>
+    </ul>
+    <p>Every edge in the graph retains its provenance: the asserting seller, source URL, page type, and date, so each claim can be traced back to the page that made it.</p>
+
+    <h2>Graph Schema</h2>
+
+    <table>
+      <thead>
+        <tr><th>Relation</th><th>Head</th><th>Tail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>offers</td><td>Seller</td><td>Product</td></tr>
+        <tr><td>provides</td><td>Product</td><td>Capability</td></tr>
+        <tr><td>addresses</td><td>Capability</td><td>Pain</td></tr>
+        <tr><td>experiences</td><td>Customer</td><td>Pain</td></tr>
+        <tr><td>in_audience</td><td>Customer</td><td>Audience</td></tr>
+        <tr><td>has_case_study</td><td>Seller</td><td>Customer</td></tr>
+        <tr><td>competes_with</td><td>Seller</td><td>Seller</td></tr>
+        <tr><td>asserts</td><td>Seller</td><td>Persuasion Strategy</td></tr>
+        <tr><td>cites</td><td>Persuasion Strategy</td><td>Customer</td></tr>
+        <tr><td>targets</td><td>Persuasion Strategy</td><td>Audience</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Constructing Sales Genome</h2>
+
+    <p>Sales Genome is built from <b>543,496</b> web-page records published by B2B sellers in three stages:</p>
+    <ul>
+      <li><b>Extraction.</b> An LLM performs schema-bound extraction on each page, emitting attributed triples together with their provenance.</li>
+      <li><b>Composition.</b> Shared entities join per-page records into a raw graph of 4.5M nodes and 7.0M edges.</li>
+      <li><b>Induction &amp; canonicalization.</b> Capability phrases are merged and pain nodes normalized, and hierarchies of capabilities, pains, and persuasion strategies are induced. Relations are reconnected to canonical endpoints while seller, product, and customer identities remain unchanged.</li>
+    </ul>
+
+    <figure>
+      <img src="images/sales-genome/construction-pipeline.png" alt="Sales Genome construction: extracting triples from web pages, composing a raw graph, and canonicalizing it">
+      <figcaption>Figure 2: Constructing Sales Genome. (a) A Cloudflare Workers product page and a Shopify success story yield attributed triples. (b) Shared entities join the records into a raw graph. (c) The mapping &pi; merges capability phrases and normalizes pain nodes; relations reconnect to canonical endpoints while seller, product, and customer identities remain unchanged.</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr><th>Component</th><th>Raw</th><th>Canonical</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Nodes</td><td>4,525,703</td><td>214,236</td></tr>
+        <tr><td>Edges</td><td>6,993,277</td><td>4,559,801</td></tr>
+        <tr><td>Capabilities</td><td>2,688,200</td><td>75,350</td></tr>
+        <tr><td>Pains</td><td>1,730,009</td><td>30,755</td></tr>
+        <tr><td>Sellers / Customers</td><td colspan="2">3,303 / 23,812</td></tr>
+      </tbody>
+    </table>
+
+    <p>Capabilities and pains are each organized into 26 domains (293 capability and 292 pain subthemes). Persuasion is captured by <b>2,128 strategies</b> grouped into 194 subthemes and 18 families, which cover 99.2% of held-out persuasion spans.</p>
+
+    <h2 id="pains">Exploring Pains and Evidence Chains</h2>
+    <p>The explorers below are built from an earlier, smaller build of Sales Genome (18 pain domains, 150 subthemes, and 4,717 canonical pains), so their counts are illustrative and differ from the full graph reported above (26 domains, 292 subthemes, 30,755 pains).</p>
+
+    <h3>Pain Taxonomy by Seller</h3>
+    <p>See how pain mentions are distributed across domains, either for the whole corpus or for a single seller compared with the corpus (gray tick). Then browse the domain &rarr; subtheme &rarr; pain hierarchy behind those shares.</p>
+    <div id="sg-pain-tax" class="sg-panel"><noscript>Enable JavaScript to browse the pain taxonomy.</noscript></div>
+
+    <h3>An Illustrative Subgraph</h3>
+    <p>Pick a seller to follow evidence chains through the graph: the seller <i>offers</i> a product, which <i>provides</i> a capability, which <i>addresses</i> a pain that named customers report <i>experiencing</i> in published case studies. Each graph shows five of the seller&rsquo;s pains, colored by domain.</p>
+    <div id="sg-graph" class="sg-panel"><noscript>Enable JavaScript to view the illustrative subgraph.</noscript></div>
+    <script src="static/js/sales-genome-pain-data.js"></script>
+    <script src="static/js/sales-genome-pain.js"></script>
+
+    <h2>Results</h2>
+
+    <figure>
+      <img src="images/sales-genome/downstream-tasks.png" alt="Downstream applications of Sales Genome: pitch-point generation, account prioritization, and seller-customer ranking">
+      <figcaption>Figure 3: Downstream applications and structural evaluation of Sales Genome. (a) Graph-grounded pitch-point generation. (b) Evidence-based account prioritization. (c) Graph-based seller&ndash;customer relationship prediction.</figcaption>
+    </figure>
+
+    <p><b>Pitch-point generation.</b> Coverage of ground-truth pitch points on the 120 <a href="./SDR-Bench.html">SDR-Bench</a> test triples. Adding Sales Genome to adaptive web research (AET) gives the best results with both generators, outperforming <a href="./memento.html">MEMENTO</a>.</p>
+
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Qwen</th><th>GPT-5-mini</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Parametric</td><td>0.416</td><td>0.391</td></tr>
+        <tr><td>5-shot</td><td>0.375</td><td>0.462</td></tr>
+        <tr><td>ReAct + Web</td><td>0.461</td><td>0.522</td></tr>
+        <tr><td>AET</td><td>0.552</td><td>0.532</td></tr>
+        <tr><td>MEMENTO</td><td>0.579</td><td>0.547</td></tr>
+        <tr><td>Graph only</td><td>0.554</td><td>0.531</td></tr>
+        <tr><td><b>Graph + AET</b></td><td><b>0.620</b> (+12.3%)</td><td><b>0.615</b> (+15.6%)</td></tr>
+      </tbody>
+    </table>
+
+    <p><b>Account prioritization.</b> In a retrospective evaluation on a proprietary CRM (~150k records, ~3,000 accounts), Sales Genome-guided rankings reach <b>56.1% precision@10</b> versus 10.2% for random selection, a <b>5.5&times; lift</b>. Gains hold across revenue bands (&lt;$1B: 5.7&times;, $1&ndash;10B: 3.0&times;, $50B+: 3.1&times;, unknown: 7.6&times;).</p>
+
+    <p><b>Graph structure.</b> An R-GCN trained on the graph recovers held-out seller&ndash;customer relationships with precision@10/20/50 of 33.2/24.9/15.3%, versus 10.0% for random.</p>
+
+    <p><b>Meeting-preparation briefs.</b> On 52 seller&ndash;customer pairs, combining graph and web evidence yields the highest-rated briefs (4.08 / 5), compared with web-only (3.67), graph-only (3.34), and no-retrieval (3.33).</p>
+
+    <h2>Persuasion Across Sellers</h2>
+    <ul>
+      <li>74.0% of induced persuasion strategies are used by more than one seller, suggesting a shared vocabulary of B2B persuasion.</li>
+      <li>Sellers differ in emphasis: risk-reversal claims make up 17.0% of Cloudflare&rsquo;s and 21.1% of Trend Micro&rsquo;s strategies, versus 9.3% overall.</li>
+      <li>Provenance exposes how different sellers frame the same customer, e.g., Datadog and Cloudflare describe Porsche Informatik through ease-of-use framing versus a 40% load-time reduction.</li>
+    </ul>
+    <p>These labels describe seller claims as published on the web, not customer preferences or the causal effect of persuasion.</p>
+
+    <h3>Seller Persuasion Profiles</h3>
+    <p>Pick a seller to see how often its web pages use each of the 18 induced persuasion families, compared with the corpus baseline (gray tick), along with its most frequent strategies and a sourced example of each.</p>
+    <div id="sg-profile" class="sg-panel"><noscript>Enable JavaScript to explore seller persuasion profiles.</noscript></div>
+
+    <h3>Persuasion Strategy Taxonomy</h3>
+    <p>Browse the induced hierarchy from family to subtheme to strategy. Each strategy shows how many spans and sellers use it, with an example quote.</p>
+    <div id="sg-taxonomy" class="sg-panel"><noscript>Enable JavaScript to browse the persuasion taxonomy.</noscript></div>
+    <script src="static/js/sales-genome-persuasion-data.js"></script>
+    <script src="static/js/sales-genome-persuasion.js"></script>
+
+    <h2 id="BibTeX">BibTeX</h2>
+
+    <pre><code>@misc{srivastava2026salesgenome,
+  author = {Srivastava, Ashutosh and Singla, Yaman Kumar and Singla, Aman and Khurana, Varun and Aggarwal, Vinay and Yedlapati, Siddharth and Ajmera, Jitendra},
+  title = {Sales Genome: Modeling Persuasion in Sales Communication as a Knowledge Graph},
+  year = {2026},
+  publisher = {Behavior in the Wild},
+  howpublished = {\url{https://behavior-in-the-wild.github.io/sales-genome}},
+}</code></pre>
+
+    <hr>
+    <footer>
+      <strong>Sales Genome</strong> by <a href="https://behavior-in-the-wild.github.io">Behavior in the Wild</a>.
+      The website content is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
+    </footer>
+
+  </div>
+
+</body>
+
+</html>
